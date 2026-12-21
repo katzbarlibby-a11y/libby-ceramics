@@ -522,12 +522,12 @@ false&&G.map(([g,t])=>`<button class="lkb" data-look="${g}" aria-label="${t}: ל
 const LOOK={xFamF:["famous",["bF1"]],xFamS:["famous",["bR1"]],xCam3:["camera",["qteal","qlilac","qorange"]],allScene:["all",["p9498","bF1","p9510","qred","p9516","mBlue","mPink","mSage"]],pBoom:["boombox",["sC1"]],pTrio:["framed",["p9516","p9517","p9519"]],atmFamous:["famous",["bF1","bR1"]],pSticker:["bunny",["bS2"]],atmBoom3:["boombox",["nR1","nX1","sC1"]],pMini4:["mini",["mRed","mLemon","mTeal","mPink"]],pCam:["camera",["qred","qmint","qbutter"]],pQuad:["framed",["p9532","p9533","p9534","p9536"]],pBun:["bunny",["p9507"]],xExpl:["boombox",["sA1"]],xGold:["boombox",["p9489"]],xBoomL:["boombox",["sC1"]],xKiss:["bunny",["p9510","p9509"]],xSpot:["bunny",["p9511"]],xCam2:["camera",["qnavy","qpurple","qcoral"]],xMini2:["mini",["mLilac","mOrange","mLime","mPeach"]],xBoomG:["boombox",["p9498"]],xBlack:["framed",["p9532","p9535"]],xMiniY:["mini",["mCoral","mIce","mBlue","mPink"]]};
 const GRIDLOOK=["pBoom","pCam","xKiss","pTrio","atmBoom3","xMini2","pSticker","xCam2","pQuad","xSpot","pMini4","xGold","xBlack","pBun","xMiniY","xBoomG","xBoomL","atmFamous","xFamF","xFamS"];
 const CATLOOK={camera:["pCam","xCam2","xCam3"],bunny:["xKiss","pSticker","pBun"],boombox:["xGold","xBoomG","xBoomL"],framed:["pTrio","pQuad","xBlack"],mini:["xMini2","xMiniY","pMini4"],famous:["atmFamous","xFamF","xFamS"]};
-const PIN={boombox:["p9498"],bunny:["p9510"]};
+const PIN={boombox:["p9498"],bunny:["p9510"]};const TOP=["bF1","p9498","qred","p9511","bR1","p9489","p9510","p9516","mPink","sC1","p9507","nR1","qteal","nX1"];
 const LOOKFIRST={boombox:"xGold",bunny:"xKiss"};
 let focus=[];
 function lookTile(g){const t=GX[g]||(G.find(x=>x[0]===g)||[g,""])[1]||"";return `<article class="look" data-look="${g}" tabindex="0" role="button" aria-label="${esc(t)}: למוצרים בתמונה"><img src="img/${g}.webp" loading="lazy" alt="${esc(t)}"><span class="lk">Shop the look →</span></article>`}
 function showLook(g){const L=LOOK[g];if(!L)return;cur=L[0];focus=L[1];chips();grid();focus=[];$("shop").scrollIntoView({behavior:"smooth"})}
-let cur = "camera", more = false, shown = 10, lastCat = null;
+let cur = "all", more = false, shown = 10, lastCat = null;
 function chips(){
   $("chips").innerHTML = Object.entries(C).filter(([k])=>k!==cur).map(([k,[l,col]])=>`<button class="chip" style="--c:${col}" data-c="${k}">${l}</button>`).join("")+
    (cur==="all"?"":`<button class="chip k" data-c="all">All</button>`);
@@ -571,14 +571,14 @@ function banner(bl,wide){
 }
 function grid(){
   let list=P.filter(p=>cur==="all"||p.c===cur);
-  if(cur==="all"){const R=Object.keys(C),AP=Object.values(PIN).flat(),pn=p=>p.i.some(x=>AP.includes(x))?0:1;list=[...list].sort((a,b)=>(R.indexOf(a.c)-R.indexOf(b.c))||(pn(a)-pn(b)))}
+  if(cur==="all"){const R=Object.keys(C),AP=Object.values(PIN).flat(),pn=p=>p.i.some(x=>AP.includes(x))?0:1,tp=p=>{const k=TOP.indexOf(p.i[0]);return k<0?999:k};list=[...list].sort((a,b)=>(tp(a)-tp(b))||(R.indexOf(a.c)-R.indexOf(b.c))||(pn(a)-pn(b)))}
   const pin=focus.length?focus:(PIN[cur]||[]);
   if(pin.length){const f=p=>p.i.some(x=>pin.includes(x));list=[...list.filter(f),...list.filter(p=>!f(p))]}
   if(cur!==lastCat){lastCat=cur;shown=10;more=false}
   const total=list.length,isAll=cur==="all",lim=isAll&&!more&&!focus.length;
   const catLim=!isAll&&!focus.length&&total>shown;
   if(catLim)list=list.slice(0,shown);
-  if(lim)list=Object.keys(C).flatMap(c=>list.filter(p=>p.c===c).slice(0,3));
+  if(lim)list=list.filter(p=>TOP.slice(0,12).includes(p.i[0]));
   let lk=isAll?GRIDLOOK:(CATLOOK[cur]||GRIDLOOK.filter(g=>LOOK[g][0]===cur));
   if(LOOKFIRST[cur])lk=[LOOKFIRST[cur],...lk.filter(g=>g!==LOOKFIRST[cur])];
   $("grid").innerHTML=list.map(card).join("");
