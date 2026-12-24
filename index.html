@@ -58,7 +58,7 @@ button,input{font:inherit;color:inherit}
  .look:hover .lk,.lkb:hover .lk{background:#111;color:#fff}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+.info .price{font:700 17px/1.2 Jost,Heebo,sans-serif;margin:6px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.info .price .deal{font:600 11.5px Heebo,sans-serif;background:var(--pink);color:#fff;border-radius:99px;padding:3px 9px}</style>
 </head>
 <body>
 <a class="skip" href="#shop">Skip to shop</a>
@@ -532,6 +532,8 @@ function chips(){
   $("chips").innerHTML = Object.entries(C).filter(([k])=>k!==cur).map(([k,[l,col]])=>`<button class="chip" style="--c:${col}" data-c="${k}">${l}</button>`).join("")+
    (cur==="all"?"":`<button class="chip k" data-c="all">All</button>`);
 }
+const PR={mini:240,camera:460,framed:640,bunny:660,famous:660,boombox:1150}; // מחירים בש"ח · Boombox זהב עם ידית: 1,450
+const PRICE=p=>{const v=(p.c==="boombox"&&/^(Golden Hour|Press Play)$/.test(p.n))?1450:PR[p.c];return v?`<bdi dir="ltr">${v.toLocaleString("en-US")} ₪</bdi>`+(p.c==="mini"?`<span class="deal">3 ב-600 ₪</span>`:""):""};
 function card(p){
   const many=p.i.length>1,[lab,col]=C[p.c];
   return `<article data-pid="${P.indexOf(p)}">
@@ -539,7 +541,7 @@ function card(p){
   <span class="tag" style="--c:${col}">${lab}</span>
   ${many?`<button class="arw prev" aria-label="לתמונה הקודמת">→</button><button class="arw next" aria-label="לתמונה הבאה">←</button>
   <div class="dots">${p.i.map((_,j)=>`<button data-j="${j}" aria-label="תמונה ${j+1}" aria-current="${j===0}"></button>`).join("")}</div>`:""}</div>
-  <div class="info"><h3 dir="auto">${esc(p.n)}</h3>${p.s?`<div class="sub">${esc(p.s)}</div>`:""}
+  <div class="info"><h3 dir="auto">${esc(p.n)}</h3>${p.s?`<div class="sub">${esc(p.s)}</div>`:""}<div class="price">${PRICE(p)}</div>
   <button class="buy" data-item="${esc(({camera:"Camera ",mini:"Mini Camera ",framed:"Framed Camera ",boombox:"Boombox ",bunny:"Bunny ",famous:"Bunny "}[p.c]||"")+p.n)}">להזמנה ←</button></div>
   </article>`;
 }
