@@ -635,7 +635,7 @@ document.addEventListener("click",e=>{
 });
 $("dc").onclick=()=>$("dlg").close();
 let LBL=[],LBI=0;
-const DIM={camera:"גובה 9.5 ס״מ · רוחב כ-11.5 ס״מ",mini:"רוחב כ-11 ס״מ · גובה 7.5 ס״מ",boombox:"רוחב 24.5 ס״מ · גובה 16 ס״מ עם ידית, 12 ס״מ בלי ידית",bunny:"גובה 25 ס״מ · רוחב כ-9 ס״מ · עומק 12 ס״מ",famous:"גובה 24 ס״מ · רוחב כ-12 ס״מ",framed:"27×27 ס״מ (חיצוני) · עומק 6 ס״מ · מסגרת עץ עמוקה ובולטת מהקיר, שחורה מט או לבנה · גב פנימי בגוון שמנת"};
+const DIM={camera:"גובה 9.5 ס״מ · רוחב כ-11.5 ס״מ",mini:"רוחב כ-11 ס״מ · גובה 7.5 ס״מ",boombox:"רוחב 24.5 ס״מ · גובה 16 ס״מ עם ידית, 12 ס״מ בלי ידית",bunny:"גובה 25 ס״מ · רוחב כ-9 ס״מ · עומק 12 ס״מ",famous:"גובה 25 ס״מ · רוחב כ-9 ס״מ · עומק 12 ס״מ",framed:"27×27 ס״מ (חיצוני) · עומק 6 ס״מ · מסגרת עץ עמוקה ובולטת מהקיר, שחורה מט או לבנה · גב פנימי בגוון שמנת"};
 let LBD="";
 function lbShow(){const im=LBL[LBI];if(!im)return;$("lbi").src=im.src;$("lbi").alt=im.alt;$("lbt").textContent=im.alt;$("lbk").textContent=LBL.length>1?`${LBI+1}/${LBL.length}`:"";$("lbd").textContent=LBD;$("lb").classList.toggle("multi",LBL.length>1)}
 function lbStep(d){const n=LBL.length;if(n<2)return;LBI=(LBI+d+n)%n;lbShow()}
